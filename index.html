@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Tree</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            color: #d63384;
+        }
+
+        #container {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #message-box {
+            width: 35%;
+            padding: 60px 40px;
+            opacity: 0;
+            transition: opacity 3s ease-in;
+            max-height: 100vh;
+            overflow-y: auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            z-index: 2;
+        }
+
+        #canvas-area {
+            width: 65%;
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(to bottom, #ffeef2, #ffdae9);
+        }
+
+        canvas {
+            display: block;
+        }
+
+        .timer {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: right;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .digit {
+            font-size: 2rem;
+            color: #ff4d6d;
+        }
+
+        h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        p { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="message-box">
+            <h2>To My Dearest,</h2>
+            <div id="text-content"></div>
+        </div>
+
+        <div id="canvas-area">
+            <canvas id="tree"></canvas>
+            <div class="timer" id="timer">
+                The stars and the moon have been together for<br>
+                <span id="time-display"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sentences = [
+            "You are the most beautiful part of my day.",
+            "Every moment spent with you feels like a dream come true.",
+            "I promise to hold your hand through every high and low.",
+            "Your smile is the only light I need in the dark.",
+            "I love the way you look at the world with such kindness.",
+            "Being with you is where I truly belong.",
+            "You make me want to be a better person every single day.",
+            "I treasure every laugh we share together.",
+            "Your heart is the safest place I have ever known.",
+            "I will choose you over and over without a pause.",
+            "You are the peace in my chaotic world.",
+            "Every song I hear reminds me of your love.",
+            "I am so grateful for the day you walked into my life.",
+            "You are my best friend and my greatest adventure.",
+            "No distance could ever change how much I care for you.",
+            "I love the little things that make you who you are.",
+            "Your happiness is the most important thing to me.",
+            "I see my entire future reflected in your eyes.",
+            "Thank you for loving me exactly as I am.",
+            "My love for you grows stronger with every passing second."
+        ];
+
+        const canvas = document.getElementById('tree');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth * 0.65;
+        canvas.height = window.innerHeight;
+
+        // FIXED DATE FORMAT: Year-Month-Day T Hour:Minute:Second
+        const startDate = new Date("2026-05-17T15:22:38"); 
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            if (isNaN(diff)) {
+                document.getElementById('time-display').innerHTML = "Check Date Format";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('time-display').innerHTML = 
+                `Day <span class="digit">${days}</span>, <span class="digit">${hours}</span> hrs, <span class="digit">${mins}</span> min, <span class="digit">${secs}</span> sec`;
+        }
+        setInterval(updateTimer, 1000);
+
+        function drawHeart(x, y, size) {
+            ctx.fillStyle = `rgba(255, ${Math.random() * 80 + 100}, ${Math.random()
